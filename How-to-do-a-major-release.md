@@ -1,0 +1,21 @@
+A major release is different to minor/patch releases because it's important to keep documentation from older major releases available and possibly fix bugs on the older releases. To always be able to access old docs easily, each major version has it's own release branch in the form of `release/v1`. These branches deploy to different sites on netlify to ease updates. A redirect table on the main page redirects requests to the different older releases, for example https://design-system.post.ch/v1. 
+
+In order to create a new major release, the regular changeset workflow can be used. From v7, the most important packages synchronise their version number to ease understanding of versioning and make it easier to see which Design System packages work together.
+
+## Steps to deploy a new site for an old major release
+
+Note: these steps can be taken before or after a new major release
+
+1. Create the regular changesets needed for a major release, don't merge the automatically created release PR yet (e.g. design-system-styles@7.0.0)
+2. Find the latest release tag for the current major version (e.g. design-system-styles@6.6.3)
+3. From this tag, create a new release branch (e.g. release/v6)
+4. On netlify, create a new site to host the old major docs (e.g. design-system-version-6)
+5. On the release branch, update the netlify site id to the newly created site on netlify in the netlify config json
+6. On the release branch, update the `.changeset/config.json` so the `baseBranch` points to the release branch instead of `main`
+7. On the release branch, run the deployment workflow for the docs manually, so the new netlify site shows the docs of the old major version
+8. On main, update the `versions.json` file to include information about the old major release
+9. On main, update the `redirects.json` file to include a reference to the old major version site on netlify (e.g. https://design-system.post.ch/v6 points to `design-system-version-6`)
+10. On main, continue with the release by merging the automatically created release PR. The packages should be published with the new major version number
+
+## Notes on automating the release process
+There was an effort to automate the release process because most of these steps would be possible to do with an Action, but some of them are pretty difficult with the current (Spring 2024) versioning setup. Efforts in this direction are postponed to future major releases when the above process is more battle-tested.
