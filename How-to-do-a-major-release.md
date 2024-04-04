@@ -9,10 +9,10 @@ Note: these steps can be taken before or after a new major release
 1. Create the regular changesets needed for a major release, don't merge the automatically created release PR yet (e.g. design-system-styles@7.0.0)
 2. Find the latest release tag for the current major version (e.g. design-system-styles@6.6.3). Why not branch from the current main? The current main already contains breaking changes that will go to the next major version. These changes should not end up on the release branch, so the last safe commit is the last release.
 3. From this tag, create a new release branch (e.g. release/v6)
-4. On netlify, create a new site to host the old major docs (e.g. design-system-version-6)
-5. On the release branch, update the netlify site id to the newly created site on netlify in the netlify config json
-6. On the release branch, update the `.changeset/config.json` so the `baseBranch` points to the release branch instead of `main`. This enables a release workflow where it's possible to branch from the release branch, fix a bug, create a changeset and merge back to release which will create an automated release PR specific to this release branch
-7. On the release branch, run the deployment workflow for the docs manually, so the new netlify site shows the docs of the old major version
+4. On the release branch run `pnpm bootstrap` locally to create a complete build
+5. On netlify, create a new site with manual deploys to host the old major docs (e.g. design-system-version-6). Upload the locally built documentation from the release branch as a first publish
+6. On the release branch, update the netlify site id to the newly created site on netlify in the netlify config json
+7. On the release branch, update the `.changeset/config.json` so the `baseBranch` points to the release branch instead of `main`. This enables a release workflow where it's possible to branch from the release branch, fix a bug, create a changeset and merge back to release which will create an automated release PR specific to this release branch
 8. On main, update the `versions.json` file to include information about the old major release
 9. On main, update the `redirects.json` file to include a reference to the old major version site on netlify (e.g. https://design-system.post.ch/v6 points to `design-system-version-6`)
 10. On main, continue with the release by merging the automatically created release PR. The packages should be published with the new major version number
