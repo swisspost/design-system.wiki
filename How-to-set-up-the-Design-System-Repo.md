@@ -39,9 +39,9 @@ The Swiss Post Design System repository lives on [Github](https://github.com/swi
 To get write access to the repository, you need a Github account. You can either use your private account or create a Swiss Post specific account (using your work e-mail address). Just keep in mind that everyone can see your comments, your commits, how you act and what you do within the repository.
 
 1.  Create or update your Github Account<br>
-    :star: **We recommend to use a private account, as you might want to use your post specific account for the Swiss Post Enterprise space (for example to access copilot).**<br>
+    :star: **We recommend to use a private account, as you might want to use your post specific account for the Swiss Post Enterprise space (for example to access copilot) and you'll keep your commit history if you move on.**<br>
     :star: **We recommend to use your full name in your profile (instead of a nickname nobody associates with you) and an appropriate profile picture**<br>
-2.  As soon as your account exists, let one of your co-workers now about it, so she/he can give you access to the repository. .
+2.  As soon as your account exists, let one of your co-workers know about it, so she/he can give you access to the repository.
 3.  When your account has been granted access to the repository, you can set up your git client:
 
     <table><tr><td><details>
@@ -56,7 +56,7 @@ To get write access to the repository, you need a Github account. You can either
     4.  Define the **«Local path»** so it points to `C:\work\swisspost\design-system`.<br>
         You may need to create those folders first.
 
-    5.  Choose `swisspost/design-system` witin the **«GitHub.com»** tab.
+    5.  Choose `swisspost/design-system` within the **«GitHub.com»** tab.
 
        <img src="https://github.com/user-attachments/assets/fa58a11f-3338-4d56-9b01-39411f6c5f64" alt="Github Desktop - Clone a repository" width="600"/>
 
@@ -68,7 +68,7 @@ To get write access to the repository, you need a Github account. You can either
 
     7.  Open Fork
     8.  Go to **«File»** -> **«Preferences»**
-    9.  Go to tab **«General»** and set everyting like in the image below.
+    9.  Go to tab **«General»** and set everything like in the image below.
 
           <img src="https://github.com/user-attachments/assets/6f44559e-8716-489b-90f8-b5e054be0cd8" alt="Fork - Preferences General" width="500"/>
 
@@ -89,7 +89,7 @@ To get write access to the repository, you need a Github account. You can either
     15. You should now have a local copy of the repository on your hard drive and can start working with it.
     </details></td></tr></table>
 
-## Install and configurate NodeJS and Package Managers
+## Install and configure NodeJS and Package Managers
 
 At Swiss Post, we often have to switch between projects that depend on different NodeJs versions and Package Managers. For this reason, it is important that we install NodeJs in such a way that we can switch from one version to another at any time. That's why we need a Node Version Manager.<br>
 :star: **We recommend [NVM-Windows](https://github.com/coreybutler/nvm-windows)**
@@ -104,7 +104,7 @@ First, however, we need to make sure to clean up your system from existing NodeJ
    run: `nvm`<br>
    You should see the installed version and a **«how to use it»** message.
 6. run: `nvm list`<br>
-   You should see a message like **«No installations recognized»**.
+   You should see a message like **«No installations recognised»**.
 7. run: `nvm install lts` to install the latest long-time-support version of NodeJS.
 8. run: `nvm use lts` to activate the before installed NodeJS version.
 9. run: `node -v`<br>
