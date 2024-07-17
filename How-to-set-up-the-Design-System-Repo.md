@@ -4,7 +4,7 @@ No matter if you just joined the team or you only need to set up a new computer,
 
 First things first...
 We assume that you work as a developer in Swiss Post's IT department and that you have received a Windows device with local administrator privileges.
-If this is not the case, you must first order these privileges (and join the Swiss Post 📯). You can order them trough the Swiss Post's internal IT-Shop. The Link to the shop can be found in the Post-Web (intranet).
+If this is not the case, you must first order these privileges (and [join the Swiss Post](https://post.ch/jobs) 📯). You can order them trough the Swiss Post's internal IT-Shop. The Link to the shop can be found in the Post-Web (intranet).
 
 To make sure, you can work with our code and access the Swiss Post Design System repository, you need to prepare your local device. Follow the steps below, to set up everything...
 
