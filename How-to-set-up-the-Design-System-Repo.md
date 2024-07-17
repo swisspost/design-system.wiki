@@ -113,11 +113,12 @@ First, however, we need to make sure to clean up your system from existing NodeJ
     run: `corepack enable`
 11. Now you can start installing the dependencies in our repository using `pnpm`.<br>
     Notice: We have not installed `pnpm` so far, but thanks to `Corepack`, this is not necessary.<br>
-    run: `pnpm install`<br>
+    run: `pnpm bootstrap`<br>
     You should see a message like:<br>
     **«! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-9.3.0.tgz<br>
     ? Do you want to continue? [Y/n]»**.
-12. enter: `y` and hit enter
+12. enter: `y` and hit enter<br>
+    This will install all dependencies and build all the packages of the repository once.
 13. You're done, congrats!<br>
     You can now start your work on our repository...
 
