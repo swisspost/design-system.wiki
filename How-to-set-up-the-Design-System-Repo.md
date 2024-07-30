@@ -122,6 +122,9 @@ First, however, we need to make sure to clean up your system from existing NodeJ
 13. You're done, congrats!<br>
     You can now start your work on our repository...
 
+## .env files
+Some packages need secrets to run, for example the icons pacakge. These secrets are not checked into the repository (otherwise the whole world could see them) but are stored in .env files. There is a [`.template.env`](https://github.com/swisspost/design-system/blob/main/packages/icons/.template.env) file that holds infos about what secrets are necessary. To get the values for these variables, ask a [Design System Maintainer](https://github.com/orgs/swisspost/teams/design-system-maintainers).
+
 ## Helpful knowledge
 
 ### Working with NVM
