@@ -3,3 +3,5 @@ When starting work on a new major version (redesign, bigger change), keep the cu
 
 ## Naming implementation layer tokens
 Implementation (or component) layer token naming should be reviewed before implementing it according to either Figma or Code. It's not given that the component structure in Figma matches the way the code will be structured which makes it impossible to define shared values for tokens without doing handstands in either implementation. Common agreement should be reached on naming between all implementations that are using these tokens. Also, naming should be as generic and implementation agnostic as possible. Properties for a focus indicator for example differ from Figma to CSS - in Figma borders are called "stroke" and in CSS a "outline" might be used.
+
+Constant re-iterations on the implementation layer create a lot of frustration for everyone involved.
