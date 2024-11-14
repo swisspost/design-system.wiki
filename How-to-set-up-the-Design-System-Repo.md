@@ -34,7 +34,7 @@ At Swiss Post we use a proxy server, which needs to be configured before you can
 
 ## Access the Swiss Post Design System repository
 
-The Swiss Post Design System repository lives on [Github](https://github.com/swisspost/design-system), under the Swiss Post Open Source space. It's a plublic repository, so anybody can see it, fork it, open pull-requests, etc.
+The Swiss Post Design System repository lives on [Github](https://github.com/swisspost/design-system), under the Swiss Post Open Source space. It's a public repository, so anybody can see it, fork it, open pull-requests, etc.
 
 To get write access to the repository, you need a Github account. You can either use your private account or create a Swiss Post specific account (using your work e-mail address). Just keep in mind that everyone can see your comments, your commits, how you act and what you do within the repository.
 
