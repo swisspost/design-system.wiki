@@ -1,3 +1,6 @@
 Custom sidebar
 
-Entry
+<details>
+  <summary>Summary</summary>
+  Details
+</details>
