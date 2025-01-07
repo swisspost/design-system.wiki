@@ -22,4 +22,8 @@ In order to create a new major release, the regular changeset workflow can be us
 12. On main, continue with the release by merging the automatically created release PR. The packages should be published with the new major version number
 
 ## Notes on automating the release process
+January 2025:
+Release process has been automated.
+
+Spring 2024:
 There was an effort to automate the release process because most of these steps would be possible to do with an Action, but some of them are pretty difficult with the current (Spring 2024) versioning setup. Efforts in this direction are postponed to future major releases when the above process is more battle-tested.
