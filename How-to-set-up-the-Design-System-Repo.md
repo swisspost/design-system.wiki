@@ -14,10 +14,7 @@ You can find their names in the footer section on our [Design System Documentati
 ## Set up the Swiss Post proxy server
 
 At Swiss Post we use a proxy server, which needs to be configured before you can start setting up your system.
-1. Go to the Swiss Post internal IT-wiki site.
-2. Click into the search field in the header.
-3. Enter the term `How to set up PX Proxy` and set the filter **Space** to `Development Platform` (if you can't find it, you might have to ask for access to that space).<br>
-   The wanted link should now be displayed as first search result.
+1. Go to the [How to set up PX Proxy](https://wikit.post.ch/spaces/DEVPLAT/pages/2310539217/How+to+Setup+Px+proxy) guideline on the Swiss Post intrenal IT-wiki site. You might have to ask access to the `Development Platform` space.
 4. Follow the steps on the page.
 
 ## Set up your IDE
