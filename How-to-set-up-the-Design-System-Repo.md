@@ -87,36 +87,80 @@ To get write access to the repository, you need a Github account. You can either
 
 ## Install and configure NodeJS and Package Managers
 
-At Swiss Post, we often have to switch between projects that depend on different NodeJs versions and Package Managers. For this reason, it is important that we install NodeJs in such a way that we can switch from one version to another at any time. That's why we need a Node Version Manager.<br>
-:star: **We recommend [NVM-Windows](https://github.com/coreybutler/nvm-windows)**
+At Swiss Post, we often have to switch between projects that depend on different NodeJs versions. For this reason, we use a tool version manager to switch from one version to another at any time.
 
-First, however, we need to make sure to clean up your system from existing NodeJs installations and you also need to uninstall all existing Package Managers.
+⭐ We recommend mise (replaces nvm)
 
-1. Uninstall all your local NodeJS installations and custom Package Managers (pnpm, yarn).
-2. Make sure all shells (cmd, bash, powershell, etc.) are closed
-3. Go to [NVM Releases](https://github.com/coreybutler/nvm-windows/releases) and download the latest `nvm-setup.zip` file.
-4. Open the Zip file and execute the installer.
-5. Open a shell, navigate to the Design System repository root folder (e.g. `C:\work\swisspost\design-system`)<br>
-   run: `nvm`<br>
-   You should see the installed version and a **«how to use it»** message.
-6. run: `nvm list`<br>
-   You should see a message like **«No installations recognised»**.
-7. run: `nvm install lts` to install the latest long-time-support version of NodeJS.
-8. run: `nvm use lts` to activate the before installed NodeJS version.
-9. run: `node -v`<br>
-   You should see the node version.
-10. Now we need to enable the experimental tool called [Corepack](https://nodejs.org/api/corepack.html), which is shipped together with NodeJS since version 16 (and was also backported to NodeJS v14). It allows us to install the wanted Package Manager specified within the field `packageManager` in a **«package.json»** file.<br>
-    run: `corepack enable`
-11. Now you can start installing the dependencies in our repository using `pnpm`.<br>
-    Notice: We have not installed `pnpm` so far, but thanks to `Corepack`, this is not necessary.<br>
-    run: `pnpm bootstrap`<br>
-    You should see a message like:<br>
-    **«! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-9.3.0.tgz<br>
-    ? Do you want to continue? [Y/n]»**.
-12. enter: `y` and hit enter<br>
-    This will install all dependencies and build all the packages of the repository once.
-13. You're done, congrats!<br>
-    You can now start your work on our repository...
+mise reads the `package.json` of each project and automatically activates the correct Node and pnpm versions, based on the `engines.node` and `packageManager` fields.
+
+### Install mise
+
+Read: https://mise.jdx.dev/getting-started.html
+
+Windows:
+```
+winget install jdx.mise
+```
+
+Linux/macOS:
+```
+curl https://mise.run | sh
+```
+
+### Configure the Swiss Post Artifactory mirror
+
+```
+setx MISE_NODE_MIRROR_URL "To get the values for these variables, ask a Design System Maintainer." 
+setx MISE_FETCH_REMOTE_VERSIONS_TIMEOUT 5
+setx MISE_DISABLE_AUTO_UPDATE 1
+```
+
+Close and reopen your terminal.
+
+### Configure the global mise settings
+
+Create the file `~/.config/mise/config.toml` (on Windows: `C:\Users\<your-user>\.config\mise\config.toml`) with the following content:
+
+```toml
+[settings]
+idiomatic_version_file_enable_tools = ["node", "pnpm"]
+fetch_remote_versions_timeout = "5s"
+```
+
+This tells mise to read the Node and pnpm versions directly from each project's `package.json`, so you don't need to maintain a separate `mise.toml` per repo.
+
+Verify it is detected:
+```
+mise config
+```
+
+You should see your `config.toml` listed.
+
+### Activate mise in your shell (recommended for auto-switch)
+
+**Git Bash**: edit `~/.bashrc` and add:
+```
+eval "$(mise activate bash)"
+```
+Then run `source ~/.bashrc`.
+
+**PowerShell 7**: edit `$PROFILE` and add:
+```
+mise activate pwsh | Out-String | Invoke-Expression
+```
+
+⚠️ If `mise activate` fails on PowerShell with `PropertySetterNotSupportedInConstrainedLanguage`, your shell is in Constrained Language Mode (corporate policy). See the troubleshooting section below.
+
+### Install Node and dependencies
+
+1. Open a shell and navigate to the Design System repo root
+2. Run `mise install` (installs the Node version defined in `package.json`)
+3. Run `node -v` to verify
+
+You're done, congrats!
+
+---
+
 
 ## .env files
 Some packages need secrets to run, for example the icons pacakge. These secrets are not checked into the repository (otherwise the whole world could see them) but are stored in .env files. There is a [`.template.env`](https://github.com/swisspost/design-system/blob/main/packages/icons/.template.env) file that holds infos about what secrets are necessary. To get the values for these variables, ask a [Design System Maintainer](https://github.com/orgs/swisspost/teams/design-system-maintainers).
