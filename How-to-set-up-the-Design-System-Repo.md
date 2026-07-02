@@ -14,8 +14,9 @@ You can find their names in the footer section on our [Design System Documentati
 ## Set up the Swiss Post proxy server
 
 At Swiss Post we use a proxy server, which needs to be configured before you can start setting up your system.
+
 1. Go to the [How to set up PX Proxy](https://wikit.post.ch/spaces/DEVPLAT/pages/2310539217/How+to+Setup+Px+proxy) guideline on the Swiss Post intrenal IT-wiki site. You might have to ask access to the `Development Platform` space.
-4. Follow the steps on the page.
+2. Follow the steps on the page.
 
 ## Set up your IDE
 
@@ -42,26 +43,21 @@ To get write access to the repository, you need a Github account. You can either
 
     <table><tr><td><details>
      <summary>Set up Github Desktop</summary>
-
     1.  Open Github Desktop
     2.  Just follow the instructions to login to Github with your account.
     3.  Click on **«Clone a repository form the Internet...»** on the right.
 
        <img src="https://github.com/user-attachments/assets/0b957067-e839-456a-8348-57e08d4eeef4" alt="Github Desktop - Let's get started!" width="600"/>
-
     4.  Define the **«Local path»** so it points to `C:\work\swisspost\design-system`.<br>
         You may need to create those folders first.
-
     5.  Choose `swisspost/design-system` within the **«GitHub.com»** tab.
 
        <img src="https://github.com/user-attachments/assets/fa58a11f-3338-4d56-9b01-39411f6c5f64" alt="Github Desktop - Clone a repository" width="600"/>
-
     6.  You should now have a local copy of the repository on your hard drive and can start working with it.
     </details></td></tr></table>
-    
+
     <table><tr><td><details>
      <summary>Set up Fork</summary>
-
     7.  Open Fork
     8.  Go to **«File»** -> **«Preferences»**
     9.  Go to tab **«General»** and set everything like in the image below.
@@ -81,55 +77,45 @@ To get write access to the repository, you need a Github account. You can either
     14. Go to **«File»** -> **«Clone»** and set up everything like in the image below and click on **«Clone»**
 
     <img src="https://github.com/user-attachments/assets/a6abba68-b496-4d61-9731-f2269e3a565a" alt="Fork - Clone" width="500"/>
-
     15. You should now have a local copy of the repository on your hard drive and can start working with it.
     </details></td></tr></table>
 
-## Install and configure NodeJS and Package Managers
+## Install and configure Node.js and package managers
 
-At Swiss Post, we often have to switch between projects that depend on different NodeJs versions. For this reason, we use a tool version manager to switch from one version to another at any time.
+At Swiss Post, we often switch between projects that depend on different Node.js versions. To handle this, we use [mise](https://mise.jdx.dev/) — a tool version manager that automatically activates the correct Node.js and pnpm versions when you enter a project directory.
 
-⭐ We recommend mise (replaces nvm)
-
-mise reads the `package.json` of each project and automatically activates the correct Node and pnpm versions, based on the `engines.node` and `packageManager` fields.
+mise reads the `package.json` of each project and activates the correct Node.js and pnpm versions based on the `engines.node` and `packageManager` fields. You don't need to install Node.js or pnpm manually.
 
 ### Install mise
 
-Read: https://mise.jdx.dev/getting-started.html
+Full installation options: https://mise.jdx.dev/installing-mise.html
 
-Windows:
+**Windows:**
+
 ```
 winget install jdx.mise
 ```
 
-Linux/macOS:
+**Linux/macOS:**
+
 ```
 curl https://mise.run | sh
 ```
 
-### Configure the Swiss Post Artifactory mirror
-
-```
-setx MISE_NODE_MIRROR_URL "To get the values for these variables, ask a Design System Maintainer." 
-setx MISE_FETCH_REMOTE_VERSIONS_TIMEOUT 5
-setx MISE_DISABLE_AUTO_UPDATE 1
-```
-
-Close and reopen your terminal.
-
 ### Configure the global mise settings
 
-Create the file `~/.config/mise/config.toml` (on Windows: `C:\Users\<your-user>\.config\mise\config.toml`) with the following content:
+Create the file `~/.config/mise/config.toml` (on Windows: `C:\Users\<your-user>\.config\mise\config.toml`).
 
-```toml
-[settings]
-idiomatic_version_file_enable_tools = ["node", "pnpm"]
-fetch_remote_versions_timeout = "5s"
-```
+This config file tells mise to:
 
-This tells mise to read the Node and pnpm versions directly from each project's `package.json`, so you don't need to maintain a separate `mise.toml` per repo.
+- Download tools from the Swiss Post internal mirror (for security and speed)
+- Read Node.js and pnpm versions directly from each project's `package.json`
+- Apply timeout and update settings appropriate for the corporate environment
+
+To get the contents of this file, ask a [Design System Maintainer](https://github.com/orgs/swisspost/teams/design-system-maintainers).
 
 Verify it is detected:
+
 ```
 mise config
 ```
@@ -138,50 +124,69 @@ You should see your `config.toml` listed.
 
 ### Activate mise in your shell (recommended for auto-switch)
 
-**Git Bash**: edit `~/.bashrc` and add:
+Activating mise means it will automatically load the correct tool versions whenever you open a terminal in a project directory.
+
+**Zsh** (default on macOS): edit `~/.zshrc` and add:
+
+```
+eval "$(mise activate zsh)"
+```
+
+Then run `source ~/.zshrc`.
+
+**Bash / Git Bash** (default on many Linux distros): edit `~/.bashrc` and add:
+
 ```
 eval "$(mise activate bash)"
 ```
+
 Then run `source ~/.bashrc`.
 
-**PowerShell 7**: edit `$PROFILE` and add:
+**PowerShell 7** (Windows): edit `$PROFILE` and add:
+
 ```
 mise activate pwsh | Out-String | Invoke-Expression
 ```
 
 ⚠️ If `mise activate` fails on PowerShell with `PropertySetterNotSupportedInConstrainedLanguage`, your shell is in Constrained Language Mode (corporate policy). See the troubleshooting section below.
 
-### Install Node and dependencies
+After activation, run `mise doctor` to verify everything is set up correctly.
 
-1. Open a shell and navigate to the Design System repo root
-2. Run `mise install` (installs the Node version defined in `package.json`)
-3. Run `node -v` to verify
+### Install Node.js and dependencies
+
+1. Open a terminal and navigate to the Design System repo root (`cd path/to/design-system`)
+2. Run `mise install` — this installs the correct Node.js and pnpm versions as defined in `package.json`
+3. Run `node -v` to verify Node.js is available
+4. Run `pnpm install` to install all project dependencies
 
 You're done, congrats!
 
 ---
 
-
 ## .env files
+
 Some packages need secrets to run, for example the icons pacakge. These secrets are not checked into the repository (otherwise the whole world could see them) but are stored in .env files. There is a [`.template.env`](https://github.com/swisspost/design-system/blob/main/packages/icons/.template.env) file that holds infos about what secrets are necessary. To get the values for these variables, ask a [Design System Maintainer](https://github.com/orgs/swisspost/teams/design-system-maintainers).
 
 ## Helpful knowledge
 
-### Working with NVM
+### Working with mise
 
-| Action                             | command                                                                                                           |
-| :--------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
-| Get current NodeJS version         | `nvm current`                                                                                                     |
-| List installed NodeJS versions     | `nvm list` or `nvm ls`                                                                                            |
-| Install a new NodeJS version       | `nvm install <version>`<br>(e.g. `nvm install 20`, `nvm install lts`, `nvm install latest` or `nvm install 20.3`) |
-| Activate a different NodeJS verion | `nvm use <version>`                                                                                               |
-| Uninstall a specific NodeJS verion | `nvm uninstall <version>`                                                                                         |
+mise manages both Node.js and pnpm versions for this project automatically.
 
-Visit [nvm-windows](https://github.com/coreybutler/nvm-windows) for more information.
+| Action                                   | Command                |
+| :--------------------------------------- | :--------------------- |
+| Check mise is working                    | `mise doctor`          |
+| Install tools defined in the project     | `mise install`         |
+| See which tools are active               | `mise current`         |
+| List all installed tool versions         | `mise list`            |
+| Manually install a specific Node version | `mise use node@22`     |
+| Run a command with mise-managed tools    | `mise exec -- node -v` |
 
-### Working with NodeJS
+Visit [mise.jdx.dev](https://mise.jdx.dev/) for more information.
 
-| Action                | command                       |
+### Working with Node.js
+
+| Action                | Command                       |
 | :-------------------- | :---------------------------- |
 | Get installed version | `node --version` or `node -v` |
 | Run script file       | `node path/to/script.js`      |
@@ -190,7 +195,9 @@ Visit [nodejs.org](https://nodejs.org/) for more information.
 
 ### Working with pnpm
 
-| Action                   | command                       |
+pnpm is the package manager used in this monorepo. It is installed automatically by mise.
+
+| Action                   | Command                       |
 | :----------------------- | :---------------------------- |
 | Get installed version    | `pnpm --version` or `pnpm -v` |
 | Install all dependencies | `pnpm install` or `pnpm i`    |
