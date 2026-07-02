@@ -152,12 +152,12 @@ mise activate pwsh | Out-String | Invoke-Expression
 
 After activation, run `mise doctor` to verify everything is set up correctly.
 
-### Install Node.js and dependencies
+### Install project dependencies
 
 1. Open a terminal and navigate to the Design System repo root (`cd path/to/design-system`)
-2. Run `mise install` — this installs the correct Node.js and pnpm versions as defined in `package.json`
-3. Run `node -v` to verify Node.js is available
-4. Run `pnpm install` to install all project dependencies
+2. Run `pnpm install` to install all project dependencies
+
+If mise is activated correctly, it will automatically download and switch to the correct Node.js and pnpm versions when you enter the project directory. If not, you can run `mise install` manually to trigger the tool installation.
 
 You're done, congrats!
 
